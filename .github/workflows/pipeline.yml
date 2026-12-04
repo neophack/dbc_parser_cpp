@@ -124,7 +124,10 @@ jobs:
         shell: cmd
 
   format-check:
-    runs-on: ubuntu-latest
+    # ubuntu-latest moved to an image (26.04) for which apt.llvm.org no longer
+    # publishes LLVM 17 packages; pin to the 24.04 image so llvm.sh 17 keeps
+    # working and the checked clang-format version stays 17.
+    runs-on: ubuntu-24.04
 
     steps:
     - uses: actions/checkout@v4
@@ -144,7 +147,9 @@ jobs:
       run: ./scripts/fmt.sh
 
   clang-tidy-check:
-    runs-on: ubuntu-latest
+    # Same as format-check: LLVM 17 is only available from apt.llvm.org for
+    # images up to 24.04.
+    runs-on: ubuntu-24.04
 
     steps:
     - uses: actions/checkout@v4
